@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#07111f" />
     <title>ClearVideo — حمّل فيديوك مباشرة</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2335e1c1'/%3E%3Cpath d='M26 18v28l23-14z' fill='%2307111f'/%3E%3C/svg%3E" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <div class="glow glow-one"></div>
@@ -14,7 +14,7 @@
 
     <main class="shell">
       <nav class="nav">
-        <a class="brand" href="/" aria-label="ClearVideo">
+        <a class="brand" href="./" aria-label="ClearVideo">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M8.2 5.5v13l10.6-6.5z"/><path d="M4 4h3M4 8h3M4 12h3M4 16h3M4 20h3"/></svg>
           </span>
@@ -24,9 +24,9 @@
       </nav>
 
       <section class="hero">
-        <p class="eyebrow">تحميل سريع وآمن</p>
-        <h1>فيديوك المفضل،<br /><span>بجودة أصلية.</span></h1>
-        <p class="subtitle">الصق رابط ملف فيديو مباشر لتحميل النسخة الأصلية المتاحة، بدون أي معالجة أو إزالة لعلامات مائية.</p>
+        <p class="eyebrow">تحميل وتحرير آمن</p>
+        <h1>تحكّم في<br /><span>فيديوهاتك.</span></h1>
+        <p class="subtitle">نزّل ملف فيديو مباشر، أو حرّر فيديو تملكه على جهازك. حدّد منطقة بنفسك لطمسها أو قصّها، ثم صدّر النسخة المعدّلة.</p>
 
         <form class="download-box" id="download-form">
           <div class="input-wrap">
@@ -63,8 +63,50 @@
           <div><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><span>سرعة عالية</span></div>
         </div>
       </section>
+
+      <section class="editor" aria-labelledby="editor-title">
+        <div class="editor-heading">
+          <div>
+            <p class="eyebrow">على جهازك فقط</p>
+            <h2 id="editor-title">محرّر الفيديو</h2>
+          </div>
+          <p>ملفك لا يُرفع إلى أي خادم. استخدمه فقط مع فيديوهات تملكها أو لديك إذن بتعديلها.</p>
+        </div>
+
+        <label class="upload-area" id="upload-area" for="video-file">
+          <input id="video-file" type="file" accept="video/*" />
+          <span class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v4h16v-4"/></svg>
+          </span>
+          <strong>اختار فيديو من جهازك</strong>
+          <span>MP4 أو WebM أو MOV</span>
+        </label>
+
+        <div class="editor-workspace" id="editor-workspace" hidden>
+          <video id="source-video" playsinline preload="metadata"></video>
+          <div class="preview-wrap">
+            <canvas id="preview-canvas" aria-label="معاينة الفيديو؛ اسحب لتحديد المنطقة"></canvas>
+            <span class="selection-hint">اسحب على الفيديو لتحديد المنطقة</span>
+          </div>
+          <div class="player-controls">
+            <button type="button" class="secondary-button" id="toggle-play">إيقاف مؤقت</button>
+            <input id="seek-slider" type="range" min="0" max="1000" value="0" aria-label="موضع الفيديو" />
+            <span id="video-time">0:00 / 0:00</span>
+          </div>
+          <div class="editor-controls">
+            <div class="mode-group" role="group" aria-label="طريقة إخفاء المنطقة">
+              <button type="button" class="mode-button active" data-mode="blur">طمس المنطقة</button>
+              <button type="button" class="mode-button" data-mode="crop">قصّ المنطقة</button>
+            </div>
+            <button type="button" class="secondary-button" id="clear-selection">إلغاء التحديد</button>
+            <button type="button" class="export-button" id="export-video" disabled>تصدير الفيديو</button>
+          </div>
+          <div class="editor-status" id="editor-status" role="status" aria-live="polite"></div>
+          <a class="download-link export-download" id="export-download" download="edited-video.webm" hidden>تنزيل الفيديو المعدّل</a>
+        </div>
+      </section>
     </main>
 
-    <script src="/app.js"></script>
+    <script src="app.js"></script>
   </body>
 </html>

@@ -271,6 +271,94 @@ button svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; str
 .features div { display: flex; align-items: center; gap: 8px; }
 .features svg { width: 17px; fill: none; stroke: #6f839e; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
+.editor {
+  width: min(860px, 100%);
+  margin: 0 auto 100px;
+  padding: clamp(24px, 5vw, 42px);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 24px;
+  background: rgba(13, 29, 49, .72);
+  box-shadow: 0 24px 70px rgba(0,0,0,.2);
+}
+.editor-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+  text-align: right;
+}
+.editor-heading .eyebrow { display: inline-block; margin: 0 0 10px; }
+.editor-heading h2 { margin: 0; font-size: 32px; }
+.editor-heading > p { max-width: 340px; margin: 0 0 3px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.upload-area {
+  min-height: 174px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px dashed rgba(53,225,193,.36);
+  border-radius: 16px;
+  background: rgba(53,225,193,.035);
+  color: var(--text);
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.upload-area:hover { border-color: var(--cyan); background: rgba(53,225,193,.07); }
+.upload-area input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+.upload-area strong { font-size: 17px; }
+.upload-area > span:last-child { color: var(--muted); font-size: 13px; }
+.upload-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: rgba(53,225,193,.1); }
+.upload-icon svg { width: 23px; fill: none; stroke: var(--cyan); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.editor-workspace[hidden] { display: none; }
+.editor-workspace { margin-top: 20px; }
+#source-video { display: none; }
+.preview-wrap {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  border-radius: 14px;
+  background: #030811;
+}
+#preview-canvas { display: block; max-width: 100%; max-height: 60vh; object-fit: contain; touch-action: none; cursor: crosshair; }
+.selection-hint {
+  position: absolute;
+  bottom: 14px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: white;
+  background: rgba(0,0,0,.66);
+  font-size: 12px;
+  pointer-events: none;
+}
+.selection-hint[hidden] { display: none; }
+.player-controls { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.player-controls .secondary-button { flex: none; }
+.player-controls input { height: 24px; accent-color: var(--cyan); }
+.player-controls span { flex: none; color: var(--muted); font: 12px "DM Sans", sans-serif; direction: ltr; }
+.editor-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.mode-group { display: flex; gap: 5px; padding: 4px; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; background: rgba(0,0,0,.15); }
+.mode-button, .secondary-button, .export-button {
+  min-height: 42px;
+  padding: 0 15px;
+  border-radius: 9px;
+  color: #b7c5d8;
+  background: transparent;
+  box-shadow: none;
+  font-size: 13px;
+}
+.mode-button:hover, .secondary-button:hover { background: rgba(255,255,255,.06); transform: none; }
+.mode-button.active { color: var(--cyan); background: rgba(53,225,193,.11); }
+.secondary-button { border: 1px solid rgba(255,255,255,.1); }
+.export-button { margin-right: auto; color: #07111f; background: var(--cyan); font-weight: 800; }
+.export-button:disabled { opacity: .48; }
+.editor-status { min-height: 26px; margin-top: 10px; color: var(--muted); text-align: right; font-size: 13px; }
+.export-download { width: max-content; min-width: 190px; padding: 0 16px; margin-top: 4px; direction: rtl; }
+.export-download[hidden] { display: none; }
+
 @media (max-width: 680px) {
   .shell { width: min(100% - 28px, 1120px); }
   .nav { height: 76px; }
@@ -285,4 +373,12 @@ button svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; str
   .file-icon { width: 46px; height: 46px; }
   .download-link { grid-column: 1 / -1; width: 100%; direction: rtl; }
   .features { gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .editor { padding: 22px 16px; margin-bottom: 48px; }
+  .editor-heading { display: block; }
+  .editor-heading > p { margin-top: 10px; }
+  .editor-controls { gap: 7px; }
+  .mode-button, .secondary-button, .export-button { padding-inline: 10px; font-size: 12px; }
+  .export-button { margin-right: 0; }
+  .player-controls { gap: 7px; }
+  .player-controls .secondary-button { padding-inline: 9px; }
 }
