@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111f" />
+    <title>ClearVideo — حمّل فيديوك مباشرة</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2335e1c1'/%3E%3Cpath d='M26 18v28l23-14z' fill='%2307111f'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <main class="shell">
+      <nav class="nav">
+        <a class="brand" href="/" aria-label="ClearVideo">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8.2 5.5v13l10.6-6.5z"/><path d="M4 4h3M4 8h3M4 12h3M4 16h3M4 20h3"/></svg>
+          </span>
+          <span>Clear<span>Video</span></span>
+        </a>
+        <span class="nav-status"><i></i> جاهز للتنزيل</span>
+      </nav>
+
+      <section class="hero">
+        <p class="eyebrow">تحميل سريع وآمن</p>
+        <h1>فيديوك المفضل،<br /><span>بجودة أصلية.</span></h1>
+        <p class="subtitle">الصق رابط ملف فيديو مباشر لتحميل النسخة الأصلية المتاحة، بدون أي معالجة أو إزالة لعلامات مائية.</p>
+
+        <form class="download-box" id="download-form">
+          <div class="input-wrap">
+            <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10.3 13.7a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7M13.7 10.3a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 10.7 19l1.7-1.7"/>
+            </svg>
+            <input id="video-url" type="url" placeholder="الصق رابط الفيديو المباشر هنا..." autocomplete="off" required />
+          </div>
+          <button id="submit-button" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>
+            <span>تحميل الفيديو</span>
+          </button>
+        </form>
+
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+
+        <div class="result" id="result" hidden>
+          <div class="file-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5M10 12l5 3-5 3z"/></svg>
+          </div>
+          <div class="file-details">
+            <strong id="file-name"></strong>
+            <span id="file-meta"></span>
+          </div>
+          <a class="download-link" id="download-link" href="#" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>
+            تنزيل
+          </a>
+        </div>
+
+        <div class="features">
+          <div><svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/><path d="m7 12 3 3 7-7"/></svg><span>جودة أصلية</span></div>
+          <div><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>رابط آمن</span></div>
+          <div><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><span>سرعة عالية</span></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
