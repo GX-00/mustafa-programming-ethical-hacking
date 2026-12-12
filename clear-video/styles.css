@@ -358,6 +358,39 @@ button svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; str
 .editor-status { min-height: 26px; margin-top: 10px; color: var(--muted); text-align: right; font-size: 13px; }
 .export-download { width: max-content; min-width: 190px; padding: 0 16px; margin-top: 4px; direction: rtl; }
 .export-download[hidden] { display: none; }
+.privacy-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 0 0 28px;
+  color: #788aa2;
+  font-size: 12px;
+}
+.privacy-link { padding: 4px 8px; color: var(--cyan); background: transparent; box-shadow: none; font-size: 12px; }
+.privacy-link:hover { transform: none; text-decoration: underline; }
+.privacy-notice {
+  position: fixed;
+  z-index: 5;
+  inset-inline: 20px;
+  bottom: 20px;
+  width: min(680px, calc(100% - 40px));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 20px;
+  border: 1px solid rgba(53,225,193,.24);
+  border-radius: 16px;
+  background: rgba(8, 20, 35, .97);
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+  text-align: right;
+}
+.privacy-notice[hidden] { display: none; }
+.privacy-notice strong { font-size: 14px; }
+.privacy-notice p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.privacy-notice button { flex: none; min-height: 38px; padding: 0 14px; }
 
 @media (max-width: 680px) {
   .shell { width: min(100% - 28px, 1120px); }
@@ -381,4 +414,7 @@ button svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; str
   .export-button { margin-right: 0; }
   .player-controls { gap: 7px; }
   .player-controls .secondary-button { padding-inline: 9px; }
+  .privacy-footer { align-items: flex-start; font-size: 11px; }
+  .privacy-notice { align-items: flex-end; gap: 10px; padding: 14px; }
+  .privacy-notice p { max-width: 260px; }
 }

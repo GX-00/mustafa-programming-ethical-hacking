@@ -19,12 +19,27 @@ const selectionHint = document.querySelector(".selection-hint");
 const togglePlayButton = document.querySelector("#toggle-play");
 const seekSlider = document.querySelector("#seek-slider");
 const videoTime = document.querySelector("#video-time");
+const privacyNotice = document.querySelector("#privacy-notice");
 let sourceUrl;
 let outputUrl;
 let selection;
 let isSelecting = false;
 let mode = "blur";
 let animationFrame;
+
+function showPrivacyNotice() {
+  privacyNotice.hidden = false;
+}
+
+if (localStorage.getItem("clearvideo-privacy-notice-dismissed") !== "true") {
+  showPrivacyNotice();
+}
+
+document.querySelector("#dismiss-privacy").addEventListener("click", () => {
+  privacyNotice.hidden = true;
+  localStorage.setItem("clearvideo-privacy-notice-dismissed", "true");
+});
+document.querySelector("#privacy-settings").addEventListener("click", showPrivacyNotice);
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return "0:00";
