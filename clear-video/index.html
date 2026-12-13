@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#07111f" />
+    <meta name="description" content="حمّل ملفات الفيديو المباشرة وحرّر فيديوهاتك على جهازك بخصوصية وأدوات سهلة." />
     <title>ClearVideo — حمّل فيديوك مباشرة</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2335e1c1'/%3E%3Cpath d='M26 18v28l23-14z' fill='%2307111f'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="styles.css" />
@@ -20,51 +21,67 @@
           </span>
           <span>Clear<span>Video</span></span>
         </a>
-        <span class="nav-status"><i></i> جاهز للتنزيل</span>
+        <div class="nav-links">
+          <a href="#download">تنزيل مباشر</a>
+          <a href="#editor">محرّر الفيديو</a>
+        </div>
+        <a class="nav-cta" href="#editor">ابدأ التحرير <span aria-hidden="true">↙</span></a>
       </nav>
 
-      <section class="hero">
-        <p class="eyebrow">تحميل وتحرير آمن</p>
-        <h1>تحكّم في<br /><span>فيديوهاتك.</span></h1>
-        <p class="subtitle">نزّل ملف فيديو مباشر، أو حرّر فيديو تملكه على جهازك. حدّد منطقة بنفسك لطمسها أو قصّها، ثم صدّر النسخة المعدّلة.</p>
-
-        <form class="download-box" id="download-form">
-          <div class="input-wrap">
-            <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M10.3 13.7a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7M13.7 10.3a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 10.7 19l1.7-1.7"/>
-            </svg>
-            <input id="video-url" type="url" placeholder="الصق رابط الفيديو المباشر هنا..." autocomplete="off" required />
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> مساحة عمل فيديو خاصة</p>
+          <h1 id="hero-title">فيديوهاتك،<br /><span>بطريقتك.</span></h1>
+          <p class="subtitle">نزّل ملف فيديو مباشر أو حرّر فيديوهاتك محليًا. حدّد المنطقة التي تريد طمسها أو قصّها، واحتفظ بملفاتك على جهازك.</p>
+          <div class="hero-points">
+            <div><span class="point-icon">01</span><span><strong>اختر فيديوك</strong><small>ارفع ملفًا من جهازك</small></span></div>
+            <div><span class="point-icon">02</span><span><strong>عدّل بسهولة</strong><small>حدّد المنطقة يدويًا</small></span></div>
+            <div><span class="point-icon">03</span><span><strong>نزّل النتيجة</strong><small>التصدير يتم في المتصفح</small></span></div>
           </div>
-          <button id="submit-button" type="submit">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>
-            <span>تحميل الفيديو</span>
-          </button>
-        </form>
-
-        <div class="status" id="status" role="status" aria-live="polite"></div>
-
-        <div class="result" id="result" hidden>
-          <div class="file-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5M10 12l5 3-5 3z"/></svg>
-          </div>
-          <div class="file-details">
-            <strong id="file-name"></strong>
-            <span id="file-meta"></span>
-          </div>
-          <a class="download-link" id="download-link" href="#" download>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>
-            تنزيل
-          </a>
         </div>
 
-        <div class="features">
-          <div><svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/><path d="m7 12 3 3 7-7"/></svg><span>جودة أصلية</span></div>
-          <div><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>رابط آمن</span></div>
-          <div><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><span>سرعة عالية</span></div>
+        <div class="download-card" id="download">
+          <div class="download-card-heading">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v4h16v-4"/></svg>
+            </div>
+            <div>
+              <span class="card-kicker">تنزيل مباشر</span>
+              <h2>الصق رابط الفيديو</h2>
+            </div>
+          </div>
+          <p class="download-card-note">للروابط المباشرة لملفات MP4 وWebM وMOV فقط.</p>
+          <form class="download-box" id="download-form">
+            <div class="input-wrap">
+              <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10.3 13.7a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7M13.7 10.3a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 10.7 19l1.7-1.7"/>
+              </svg>
+              <input id="video-url" type="url" placeholder="https://example.com/video.mp4" autocomplete="off" required aria-label="رابط ملف الفيديو المباشر" />
+            </div>
+            <button id="submit-button" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>
+              <span>تحقّق من الرابط</span>
+            </button>
+          </form>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+
+          <div class="result" id="result" hidden>
+            <div class="file-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M15 2v5h5M10 12l5 3-5 3z"/></svg>
+            </div>
+            <div class="file-details">
+              <strong id="file-name"></strong>
+              <span id="file-meta"></span>
+            </div>
+            <a class="download-link" id="download-link" href="#" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>
+              تنزيل
+            </a>
+          </div>
         </div>
       </section>
 
-      <section class="editor" aria-labelledby="editor-title">
+      <section class="editor" id="editor" aria-labelledby="editor-title">
         <div class="editor-heading">
           <div>
             <p class="eyebrow">على جهازك فقط</p>
@@ -107,8 +124,9 @@
       </section>
 
       <footer class="privacy-footer">
-        <span>خصوصيتك مهمة — لا يتم تسجيل زيارات أو عناوين IP حاليًا.</span>
-        <button type="button" class="privacy-link" id="privacy-settings">الخصوصية</button>
+        <a class="footer-brand" href="./">Clear<span>Video</span></a>
+        <span>ملفاتك تبقى على جهازك. لا نسجّل الزيارات أو عناوين IP.</span>
+        <button type="button" class="privacy-link" id="privacy-settings">إعدادات الخصوصية</button>
       </footer>
     </main>
 
