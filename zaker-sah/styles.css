@@ -218,6 +218,14 @@ h1 span { color: var(--gold); }
   box-shadow: 0 12px 30px rgba(120,214,189,.12);
 }
 .support-button:hover { background: #9fe8d2; }
+.support-actions { display: flex; flex-direction: column; gap: 9px; flex: none; }
+.support-links {
+  color: #dce8f5;
+  border: 1px solid rgba(191,204,230,.18);
+  background: rgba(23,31,55,.92);
+  box-shadow: none;
+}
+.support-links:hover { background: rgba(28,39,66,.96); }
 
 .footer { border-top: 1px solid var(--border); }
 .footer-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 12px; }
@@ -326,6 +334,7 @@ h1 span { color: var(--gold); }
   .access-section { grid-template-columns: 1fr; gap: 22px; margin-block: 55px 62px; padding: 23px 19px; }
   .access-copy h2 { font-size: 28px; }
   .support-section { align-items: stretch; flex-direction: column; margin-bottom: 62px; padding: 22px 19px; }
+  .support-actions { width: 100%; }
   .support-button { width: 100%; }
   .footer-inner { min-height: 74px; }
   .footer-inner > span { max-width: 45%; text-align: left; font-size: 10px; }
