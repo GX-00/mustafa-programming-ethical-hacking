@@ -26,7 +26,7 @@
           <a href="#quiz">اختبر نفسك</a>
           <a href="#teachers">للمدرسين</a>
           <a href="#access">الاشتراك</a>
-          <span class="preview-badge">نسخة معاينة</span>
+          <button class="button button-outline button-small" id="auth-button" type="button">تسجيل الدخول</button>
         </div>
       </nav>
     </header>
@@ -43,11 +43,11 @@
           </div>
           <div class="hero-note">
             <span class="note-icon" aria-hidden="true">ℹ</span>
-            <p><strong>نسخة معاينة مفتوحة</strong><br />مفيش تسجيل حساب أو دفع حقيقي حاليًا.</p>
+            <p><strong>مراجعة منظمة للمناهج</strong><br />أنشئ حسابًا لحفظ دورك وطلب الاشتراك.</p>
           </div>
         </div>
 
-        <div class="study-card" aria-label="معاينة محتوى المراجعة">
+        <div class="study-card" aria-label="محتوى المراجعة">
           <div class="study-card-top">
             <div class="course-symbol" aria-hidden="true">&lt;/&gt;</div>
             <span class="course-label">مراجعة البرمجة</span>
@@ -75,7 +75,7 @@
           <h2 id="features-title">المعلومة في مكانها</h2>
           <p>محتوى مرتب يساعدك تراجع الدرس بالطريقة اللي تناسبك.</p>
         </div>
-        <p class="preview-notice">دي نسخة معاينة عامة للموقع. تسجيل الحسابات والاشتراكات وحماية المحتوى مش مفعّلين في النسخة دي.</p>
+        <p class="preview-notice" id="setup-notice" hidden>تسجيل الحسابات يحتاج إضافة مفتاح Supabase العام في إعدادات الموقع.</p>
         <div class="feature-grid">
           <article class="feature-card">
             <span class="feature-icon video-icon" aria-hidden="true">▶</span>
@@ -208,7 +208,7 @@
             <h2 id="quiz-title">اختبار تجريبي قصير</h2>
             <p>١٢ سؤال اختيار من متعدد من موضوعات الفصول المتاحة. النتيجة تظهر بعد التسليم.</p>
           </div>
-          <form id="mock-quiz">
+          <form id="quiz-form">
             <fieldset class="quiz-question" data-answer="b" data-explanation="البيانات الصحية مثال على البيانات الحساسة التي تتطلب حماية خاصة.">
               <legend>١. أيّ مما يلي يُعد مثالًا على البيانات الحساسة؟</legend>
               <label><input type="radio" name="q1" value="a" /> لونك المفضل</label>
@@ -336,21 +336,21 @@
         <div class="teacher-copy">
           <p class="eyebrow">مساحة خاصة بالمدرسين</p>
           <h2>بتدرّس؟ مكانك موجود</h2>
-          <p>دي معاينة لشكل قسم المدرسين. الاعتماد وصلاحيات المدرسين مش مفعّلين في النسخة دي.</p>
+          <p>أنشئ حساب مدرس، وأرسل طلب الاعتماد، وانتظر مراجعة فريق الموقع قبل تفعيل صلاحياتك.</p>
         </div>
-        <a class="button button-outline" href="#lessons">دخول المدرسين</a>
+        <button class="button button-outline" id="teacher-login-button" type="button">دخول المدرسين</button>
       </section>
 
       <section class="access-section container" id="access">
         <div class="access-copy">
-          <p class="eyebrow">معاينة بدون تسجيل</p>
-          <h2>الموقع مفتوح للتجربة</h2>
-          <p>الحسابات والدفع غير مفعّلين في النسخة دي. <strong>ما تحوّلش أي فلوس</strong>؛ مفيش اشتراكات أو تسجيل فعلي حاليًا.</p>
+          <p class="eyebrow">اشتراك الطلاب</p>
+          <h2>اختار الخطة المناسبة لمراجعتك</h2>
+          <p>يمكن للطلاب المسجلين داخل فترة التسجيل المجاني فتح المحتوى تلقائيًا، أو إرسال مرجع دفعة لمدة اشتراك محددة.</p>
         </div>
         <div class="access-steps">
-          <div><span>١</span><p><strong>تصفّح المحتوى</strong><small>المعاينة متاحة بدون حساب</small></p></div>
+          <div><span>١</span><p><strong>تصفّح المحتوى</strong><small>المحتوى متاح للمراجعة العامة</small></p></div>
           <div><span>٢</span><p><strong>شاهد الفيديوهات</strong><small>الفيديوهات مضمّنة في الصفحة</small></p></div>
-          <div><span>٣</span><p><strong>التسجيل غير مفعّل</strong><small>ما بنجمعش بيانات حسابات في النسخة دي</small></p></div>
+          <div><span>٣</span><p><strong>اعتماد الاشتراك</strong><small>يراجع فريق الموقع رقم المرجع قبل تفعيل الوصول</small></p></div>
         </div>
       </section>
     </main>
@@ -361,8 +361,73 @@
         <span>مراجعة مادة البرمجة، خطوة بخطوة.</span>
       </div>
     </footer>
+
+    <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-title">
+      <form method="dialog"><button class="dialog-close" type="submit" aria-label="إغلاق">×</button></form>
+      <span class="dialog-mark" aria-hidden="true">ذ</span>
+      <p class="eyebrow">حسابك في ذاكر صح</p>
+      <h2 id="login-title">سجّل الدخول</h2>
+      <p class="dialog-description">اختر طريقة تسجيل آمنة لإكمال الوصول لحسابك.</p>
+      <div class="login-options">
+        <button class="login-option" id="google-login" type="button"><span class="google-mark">G</span> المتابعة بحساب Google</button>
+        <button class="login-option" id="facebook-login" type="button"><span class="facebook-mark">f</span> المتابعة بحساب Facebook</button>
+      </div>
+      <form class="gate-form" id="email-login-form">
+        <label for="email-address">البريد الإلكتروني</label>
+        <div class="gate-input-row">
+          <input id="email-address" name="email" type="email" autocomplete="email" placeholder="name@example.com" required />
+          <button class="button button-primary" type="submit">إرسال رابط الدخول</button>
+        </div>
+      </form>
+      <p class="dialog-footnote">لن نعرض أي رقم دفع أو نطلب تحويلًا قبل اعتماد الحساب من فريق الموقع.</p>
+    </dialog>
+
+    <div class="auth-gate" id="auth-gate" hidden>
+      <section class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+        <span class="dialog-mark" aria-hidden="true">ذ</span>
+        <p class="eyebrow">إكمال إعداد الحساب</p>
+        <h1 id="gate-title">مرحبًا بك في ذاكر صح</h1>
+        <p class="gate-description" id="gate-description">اختر نوع حسابك قبل المتابعة.</p>
+        <p class="gate-message" id="gate-message" hidden></p>
+
+        <div id="role-panel">
+          <div class="role-options">
+            <button class="button button-primary" id="choose-student" type="button">طالب</button>
+            <button class="button button-outline" id="choose-teacher" type="button">مدرس</button>
+          </div>
+        </div>
+
+        <div id="privacy-panel" hidden>
+          <label class="privacy-consent">
+            <input id="privacy-consent" type="checkbox" />
+            <span>أوافق على تسجيل بيانات تسجيل الدخول التي توضحها سياسة الخصوصية، وأستخدم الموقع لمسائل تعليمية مشروعة.</span>
+          </label>
+          <button class="button button-primary" id="save-consent" type="button">حفظ الموافقة والمتابعة</button>
+        </div>
+
+        <div id="access-panel" hidden>
+          <p id="access-description"></p>
+          <div class="payment-details" id="payment-details" hidden>
+            <p>الفترة الحالية متاحة لمدة محدودة.</p>
+            <strong class="wallet-number" id="wallet-number"></strong>
+            <form class="gate-form" id="payment-form">
+              <label for="payment-reference">رقم مرجع التحويل</label>
+              <div class="gate-input-row">
+                <input id="payment-reference" name="reference" minlength="4" maxlength="100" required />
+                <button class="button button-primary" type="submit">إرسال الطلب</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="gate-actions">
+          <button class="button button-quiet" id="sign-out-button" type="button">تسجيل الخروج</button>
+        </div>
+      </section>
+    </div>
     </div>
 
+    <script src="supabase-config.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

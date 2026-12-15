@@ -20,11 +20,19 @@ if (menuToggle && navLinks) {
   });
 }
 
-const quizForm = document.querySelector("#mock-quiz");
+const quizForm = document.querySelector("#quiz-form");
 if (quizForm) {
   quizForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const questions = [...quizForm.querySelectorAll(".quiz-question")];
+    const unanswered = questions.filter((question) => !question.querySelector("input:checked"));
+    if (unanswered.length) {
+      unanswered[0].scrollIntoView({ behavior: "smooth", block: "center" });
+      unanswered[0].querySelector("input")?.focus();
+      const result = document.querySelector("#quiz-result");
+      result.textContent = `أجب عن الأسئلة المتبقية (${unanswered.length}) قبل عرض النتيجة.`;
+      return;
+    }
     let score = 0;
 
     questions.forEach((question) => {
@@ -45,5 +53,225 @@ if (quizForm) {
     const result = document.querySelector("#quiz-result");
     result.textContent = `نتيجتك ${score} من ${questions.length}. راجع الأسئلة المظللة وحاول مرة أخرى.`;
     result.focus?.();
+    try {
+      localStorage.setItem("zaker-sah-last-quiz", JSON.stringify({
+        score,
+        total: questions.length,
+        answeredAt: new Date().toISOString(),
+      }));
+    } catch {}
   });
 }
+
+const authButton = document.querySelector("#auth-button");
+const teacherLoginButton = document.querySelector("#teacher-login-button");
+const loginDialog = document.querySelector("#login-dialog");
+const authGate = document.querySelector("#auth-gate");
+const gateMessage = document.querySelector("#gate-message");
+const rolePanel = document.querySelector("#role-panel");
+const privacyPanel = document.querySelector("#privacy-panel");
+const accessPanel = document.querySelector("#access-panel");
+const setupNotice = document.querySelector("#setup-notice");
+
+const supabaseConfig = window.SUPABASE_CONFIG || {};
+let supabase = null;
+
+function showGateMessage(message, isError = false) {
+  gateMessage.hidden = !message;
+  gateMessage.textContent = message || "";
+  gateMessage.dataset.error = String(isError);
+}
+
+function openLogin() {
+  if (!supabase) {
+    setupNotice.hidden = false;
+    setupNotice.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  if (typeof loginDialog?.showModal === "function") loginDialog.showModal();
+}
+
+authButton?.addEventListener("click", openLogin);
+teacherLoginButton?.addEventListener("click", openLogin);
+
+async function initAuth() {
+  if (!supabaseConfig.url || !supabaseConfig.anonKey) {
+    setupNotice.hidden = false;
+    authButton.textContent = "تسجيل الدخول";
+    authButton.setAttribute("aria-disabled", "true");
+    return;
+  }
+
+  try {
+    const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+    supabase = createClient(supabaseConfig.url, supabaseConfig.anonKey, {
+      auth: { persistSession: true, detectSessionInUrl: true, autoRefreshToken: true },
+    });
+  } catch (error) {
+    setupNotice.hidden = false;
+    setupNotice.textContent = "تعذر تحميل خدمة تسجيل الدخول حاليًا.";
+    return;
+  }
+
+  setupNotice.hidden = true;
+  authButton.removeAttribute("aria-disabled");
+
+  document.querySelector("#google-login")?.addEventListener("click", async () => {
+    await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${location.origin}${location.pathname}` },
+    });
+  });
+
+  document.querySelector("#facebook-login")?.addEventListener("click", async () => {
+    await supabase.auth.signInWithOAuth({
+      provider: "facebook",
+      options: { redirectTo: `${location.origin}${location.pathname}` },
+    });
+  });
+
+  document.querySelector("#email-login-form")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const email = document.querySelector("#email-address").value.trim();
+    const submit = event.currentTarget.querySelector("button");
+    submit.disabled = true;
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: { emailRedirectTo: `${location.origin}${location.pathname}` },
+    });
+    submit.disabled = false;
+    if (error) {
+      setupNotice.hidden = false;
+      setupNotice.textContent = error.message;
+    } else {
+      loginDialog.close();
+      showGateMessage("تم إرسال رابط الدخول إلى بريدك الإلكتروني.");
+      authGate.hidden = false;
+    }
+  });
+
+  document.querySelector("#choose-student")?.addEventListener("click", () => selectAccountType("student"));
+  document.querySelector("#choose-teacher")?.addEventListener("click", () => selectAccountType("teacher"));
+  document.querySelector("#save-consent")?.addEventListener("click", savePrivacyConsent);
+  document.querySelector("#sign-out-button")?.addEventListener("click", signOut);
+  document.querySelector("#payment-form")?.addEventListener("submit", submitPayment);
+
+  supabase.auth.onAuthStateChange((_event, session) => {
+    if (session) refreshAccount(session);
+  });
+
+  const { data: { session } } = await supabase.auth.getSession();
+  if (session) refreshAccount(session);
+}
+
+async function selectAccountType(accountType) {
+  showGateMessage("جارٍ حفظ نوع الحساب...");
+  const { error } = await supabase.rpc("select_account_type", { requested_type: accountType });
+  if (error) {
+    showGateMessage(error.message, true);
+    return;
+  }
+  showGateMessage("");
+  const { data: { session } } = await supabase.auth.getSession();
+  if (session) refreshAccount(session);
+}
+
+async function savePrivacyConsent() {
+  const checkbox = document.querySelector("#privacy-consent");
+  if (!checkbox.checked) {
+    showGateMessage("يجب الموافقة على سياسة الخصوصية قبل المتابعة.", true);
+    return;
+  }
+  const { error } = await supabase.rpc("grant_privacy_consent", { consented_version: "2026-12-15" });
+  if (error) {
+    showGateMessage(error.message, true);
+    return;
+  }
+  showGateMessage("");
+  const { data: { session } } = await supabase.auth.getSession();
+  if (session) refreshAccount(session);
+}
+
+async function signOut() {
+  await supabase.auth.signOut();
+  authGate.hidden = true;
+  authButton.textContent = "تسجيل الدخول";
+  loginDialog?.close();
+}
+
+async function refreshAccount(session) {
+  authButton.textContent = session.user.email || "حسابي";
+  loginDialog?.close();
+
+  const { data, error } = await supabase.rpc("current_access_state");
+  if (error) {
+    authGate.hidden = false;
+    showGateMessage(error.message, true);
+    rolePanel.hidden = false;
+    privacyPanel.hidden = true;
+    accessPanel.hidden = true;
+    return;
+  }
+
+  rolePanel.hidden = Boolean(data.account_type);
+  privacyPanel.hidden = Boolean(data.privacy_consented);
+  accessPanel.hidden = !data.account_type || !data.privacy_consented;
+
+  if (!data.account_type) {
+    authGate.hidden = false;
+    showGateMessage("");
+    document.querySelector("#gate-description").textContent = "اختر طالبًا أو مدرسًا.";
+    return;
+  }
+
+  if (!data.privacy_consented) {
+    authGate.hidden = false;
+    showGateMessage("");
+    document.querySelector("#gate-description").textContent = "نحتاج موافقة واضحة قبل تسجيل بيانات الدخول.";
+    return;
+  }
+
+  if (data.account_type === "teacher" && data.teacher_status !== "approved") {
+    authGate.hidden = false;
+    showGateMessage(data.teacher_status === "pending"
+      ? "طلبك كمدرس قيد المراجعة. لن نفعّل الصلاحية قبل الاعتماد اليدوي."
+      : "لم يتم اعتماد حسابك كمدرس بعد.");
+    document.querySelector("#gate-description").textContent = "حالة حساب المدرس";
+    accessPanel.hidden = true;
+    return;
+  }
+
+  if (!data.has_access) {
+    authGate.hidden = false;
+    document.querySelector("#gate-description").textContent = "يتطلب حسابك اشتراكًا أو فترة تسجيل مجانية.";
+    document.querySelector("#access-description").textContent = data.payment_pending
+      ? "طلب دفعك بانتظار مراجعة الفريق."
+      : "لا يوجد اشتراك فعال حاليًا.";
+    const paymentDetails = document.querySelector("#payment-details");
+    paymentDetails.hidden = data.payment_pending || !data.period_open;
+    document.querySelector("#wallet-number").textContent = data.wallet_number || "لم يُضبط رقم المحفظة بعد";
+    return;
+  }
+
+  authGate.hidden = true;
+  showGateMessage("");
+}
+
+async function submitPayment(event) {
+  event.preventDefault();
+  const reference = document.querySelector("#payment-reference").value.trim();
+  const submit = event.currentTarget.querySelector("button");
+  submit.disabled = true;
+  const { error } = await supabase.rpc("submit_payment_request", { payment_reference: reference });
+  submit.disabled = false;
+  if (error) {
+    showGateMessage(error.message, true);
+    return;
+  }
+  showGateMessage("تم إرسال طلب الاشتراك للمراجعة.");
+  document.querySelector("#payment-details").hidden = true;
+  const { data: { session } } = await supabase.auth.getSession();
+  if (session) refreshAccount(session);
+}
+
+initAuth();
