@@ -196,6 +196,29 @@ h1 span { color: var(--gold); }
 .access-steps strong { font-size: 12px; }
 .access-steps small { color: var(--muted); font-size: 10px; }
 
+.support-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin-block: 0 90px;
+  padding: clamp(24px, 4vw, 34px);
+  border: 1px solid rgba(120,214,189,.20);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(120,214,189,.08), rgba(23,31,55,.84));
+}
+.support-copy { max-width: 700px; }
+.support-copy .eyebrow { margin-bottom: 7px; color: var(--mint); }
+.support-copy h2 { margin-bottom: 7px; font-size: clamp(24px, 3.5vw, 34px); }
+.support-copy > p:last-child { margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+.support-button {
+  flex: none;
+  color: #10251f;
+  background: linear-gradient(135deg, #9fe8d2, var(--mint));
+  box-shadow: 0 12px 30px rgba(120,214,189,.12);
+}
+.support-button:hover { background: #9fe8d2; }
+
 .footer { border-top: 1px solid var(--border); }
 .footer-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 12px; }
 .footer-brand .brand-mark { width: 36px; height: 36px; border-radius: 12px; font-size: 20px; }
@@ -302,6 +325,8 @@ h1 span { color: var(--gold); }
   .teacher-section > .button { width: 100%; }
   .access-section { grid-template-columns: 1fr; gap: 22px; margin-block: 55px 62px; padding: 23px 19px; }
   .access-copy h2 { font-size: 28px; }
+  .support-section { align-items: stretch; flex-direction: column; margin-bottom: 62px; padding: 22px 19px; }
+  .support-button { width: 100%; }
   .footer-inner { min-height: 74px; }
   .footer-inner > span { max-width: 45%; text-align: left; font-size: 10px; }
 }
