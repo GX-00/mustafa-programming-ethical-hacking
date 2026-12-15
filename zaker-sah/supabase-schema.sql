@@ -29,7 +29,7 @@ create table if not exists public.profiles (
   account_type text check (account_type in ('student', 'teacher')),
   teacher_status text not null default 'not_requested'
     check (teacher_status in ('not_requested', 'pending', 'approved', 'rejected')),
-  free_registration_eligible boolean not null default false,
+  free_registration_eligible boolean not null default true,
   access_expires_at timestamptz,
   created_at timestamptz not null default now()
 );
@@ -100,20 +100,9 @@ language plpgsql
 security definer
 set search_path = public, pg_temp
 as $$
-declare
-  was_registered_in_free_window boolean := false;
 begin
-  select coalesce(
-    settings.free_registration_starts_at <= now()
-      and settings.free_registration_ends_at > now(),
-    false
-  )
-  into was_registered_in_free_window
-  from public.site_settings as settings
-  where settings.singleton = true;
-
   insert into public.profiles (user_id, free_registration_eligible)
-  values (new.id, coalesce(was_registered_in_free_window, false));
+  values (new.id, true);
 
   return new;
 end;
