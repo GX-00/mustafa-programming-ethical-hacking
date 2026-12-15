@@ -83,22 +83,130 @@ function showGateMessage(message, isError = false) {
 }
 
 function openLogin() {
-  if (!supabase) {
-    setupNotice.hidden = false;
-    setupNotice.scrollIntoView({ behavior: "smooth", block: "center" });
-    return;
-  }
   if (typeof loginDialog?.showModal === "function") loginDialog.showModal();
 }
 
 authButton?.addEventListener("click", openLogin);
 teacherLoginButton?.addEventListener("click", openLogin);
 
+const DEMO_ACCOUNT_KEY = "zaker-sah-local-account";
+
+function readDemoAccount() {
+  try {
+    return JSON.parse(localStorage.getItem(DEMO_ACCOUNT_KEY) || "null");
+  } catch {
+    return null;
+  }
+}
+
+function writeDemoAccount(account) {
+  try {
+    localStorage.setItem(DEMO_ACCOUNT_KEY, JSON.stringify(account));
+  } catch {}
+}
+
+function startDemoLogin(email) {
+  const account = readDemoAccount() || { email };
+  account.email = email;
+  writeDemoAccount(account);
+  loginDialog?.close();
+  refreshDemoAccount();
+}
+
+function refreshDemoAccount() {
+  const account = readDemoAccount();
+  if (!account) return;
+
+  authButton.textContent = account.email || "حسابي";
+  authGate.hidden = false;
+  rolePanel.hidden = Boolean(account.accountType);
+  privacyPanel.hidden = !account.accountType || Boolean(account.privacyConsented);
+  accessPanel.hidden = !account.accountType || !account.privacyConsented;
+
+  if (!account.accountType) {
+    showGateMessage("");
+    document.querySelector("#gate-description").textContent = "اختر طالبًا أو مدرسًا.";
+    return;
+  }
+
+  if (!account.privacyConsented) {
+    showGateMessage("");
+    document.querySelector("#gate-description").textContent = "نحتاج موافقة واضحة قبل المتابعة.";
+    return;
+  }
+
+  if (account.accountType === "teacher" && account.teacherStatus !== "approved") {
+    showGateMessage(account.teacherStatus === "pending"
+      ? "طلبك كمدرس قيد المراجعة في نسخة التجربة."
+      : "لم يتم اعتماد حسابك كمدرس بعد.");
+    document.querySelector("#gate-description").textContent = "حالة حساب المدرس";
+    accessPanel.hidden = true;
+    return;
+  }
+
+  authGate.hidden = true;
+  showGateMessage("");
+}
+
+function initDemoAuth() {
+  setupNotice.hidden = true;
+  authButton.removeAttribute("aria-disabled");
+  authButton.setAttribute("title", "تسجيل الدخول للنسخة التجريبية");
+
+  document.querySelector("#google-login")?.addEventListener("click", () => {
+    startDemoLogin("student.google@example.com");
+  });
+  document.querySelector("#facebook-login")?.addEventListener("click", () => {
+    startDemoLogin("student.facebook@example.com");
+  });
+  document.querySelector("#email-login-form")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const email = document.querySelector("#email-address").value.trim();
+    if (email) startDemoLogin(email);
+  });
+
+  document.querySelector("#choose-student")?.addEventListener("click", () => {
+    const account = readDemoAccount();
+    if (!account) return;
+    account.accountType = "student";
+    writeDemoAccount(account);
+    refreshDemoAccount();
+  });
+
+  document.querySelector("#choose-teacher")?.addEventListener("click", () => {
+    const account = readDemoAccount();
+    if (!account) return;
+    account.accountType = "teacher";
+    account.teacherStatus = "pending";
+    writeDemoAccount(account);
+    refreshDemoAccount();
+  });
+
+  document.querySelector("#save-consent")?.addEventListener("click", () => {
+    const checkbox = document.querySelector("#privacy-consent");
+    if (!checkbox.checked) {
+      showGateMessage("يجب الموافقة على سياسة الخصوصية قبل المتابعة.", true);
+      return;
+    }
+    const account = readDemoAccount();
+    if (!account) return;
+    account.privacyConsented = true;
+    writeDemoAccount(account);
+    refreshDemoAccount();
+  });
+
+  document.querySelector("#sign-out-button")?.addEventListener("click", () => {
+    localStorage.removeItem(DEMO_ACCOUNT_KEY);
+    authGate.hidden = true;
+    authButton.textContent = "تسجيل الدخول";
+  });
+
+  refreshDemoAccount();
+}
+
 async function initAuth() {
   if (!supabaseConfig.url || !supabaseConfig.anonKey) {
-    setupNotice.hidden = false;
-    authButton.textContent = "تسجيل الدخول";
-    authButton.setAttribute("aria-disabled", "true");
+    initDemoAuth();
     return;
   }
 
