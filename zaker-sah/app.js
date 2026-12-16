@@ -74,7 +74,7 @@ const accessPanel = document.querySelector("#access-panel");
 const setupNotice = document.querySelector("#setup-notice");
 
 const supabaseConfig = window.SUPABASE_CONFIG || {};
-let supabase = null;
+let supabaseClient = null;
 
 function showGateMessage(message, isError = false) {
   gateMessage.hidden = !message;
@@ -211,42 +211,35 @@ async function initAuth() {
   }
 
   try {
-    const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
-    supabase = createClient(supabaseConfig.url, supabaseConfig.anonKey, {
+    if (!window.supabase?.createClient) {
+      throw new Error("Supabase browser library is unavailable.");
+    }
+    supabaseClient = window.supabase.createClient(supabaseConfig.url, supabaseConfig.anonKey, {
       auth: { persistSession: true, detectSessionInUrl: true, autoRefreshToken: true },
     });
   } catch (error) {
     setupNotice.hidden = false;
-    setupNotice.textContent = "تعذر تحميل خدمة تسجيل الدخول حاليًا.";
+    setupNotice.textContent = "تعذر تشغيل خدمة تسجيل الدخول حاليًا. حدّث الصفحة أو تحقق من اتصال الإنترنت.";
     return;
   }
 
   setupNotice.hidden = true;
   authButton.removeAttribute("aria-disabled");
 
-  document.querySelector("#google-login")?.addEventListener("click", async () => {
-    await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${location.origin}${location.pathname}` },
-    });
-  });
-
-  document.querySelector("#facebook-login")?.addEventListener("click", async () => {
-    await supabase.auth.signInWithOAuth({
-      provider: "facebook",
-      options: { redirectTo: `${location.origin}${location.pathname}` },
-    });
-  });
-
   document.querySelector("#email-login-form")?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const email = document.querySelector("#email-address").value.trim();
     const submit = event.currentTarget.querySelector("button");
     submit.disabled = true;
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: { emailRedirectTo: `${location.origin}${location.pathname}` },
-    });
+    let error;
+    try {
+      ({ error } = await supabaseClient.auth.signInWithOtp({
+        email,
+        options: { emailRedirectTo: `${location.origin}${location.pathname}` },
+      }));
+    } catch {
+      error = new Error("تعذر الاتصال بخدمة الدخول. تحقق من الإنترنت واتصال الموقع بالإنترنت.");
+    }
     submit.disabled = false;
     if (error) {
       setupNotice.hidden = false;
@@ -264,23 +257,28 @@ async function initAuth() {
   document.querySelector("#sign-out-button")?.addEventListener("click", signOut);
   document.querySelector("#payment-form")?.addEventListener("submit", submitPayment);
 
-  supabase.auth.onAuthStateChange((_event, session) => {
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
     if (session) refreshAccount(session);
   });
 
-  const { data: { session } } = await supabase.auth.getSession();
+  const { data: { session } } = await supabaseClient.auth.getSession();
   if (session) refreshAccount(session);
 }
 
 async function selectAccountType(accountType) {
   showGateMessage("جارٍ حفظ نوع الحساب...");
-  const { error } = await supabase.rpc("select_account_type", { requested_type: accountType });
+  let error;
+  try {
+    ({ error } = await supabaseClient.rpc("select_account_type", { requested_type: accountType }));
+  } catch {
+    error = new Error("تعذر الاتصال بقاعدة البيانات. تحقق من الإنترنت وحاول مرة أخرى.");
+  }
   if (error) {
     showGateMessage(error.message, true);
     return;
   }
   showGateMessage("");
-  const { data: { session } } = await supabase.auth.getSession();
+  const { data: { session } } = await supabaseClient.auth.getSession();
   if (session) refreshAccount(session);
 }
 
@@ -290,18 +288,23 @@ async function savePrivacyConsent() {
     showGateMessage("يجب الموافقة على سياسة الخصوصية قبل المتابعة.", true);
     return;
   }
-  const { error } = await supabase.rpc("grant_privacy_consent", { consented_version: "2026-12-15" });
+  let error;
+  try {
+    ({ error } = await supabaseClient.rpc("grant_privacy_consent", { consented_version: "2026-12-15" }));
+  } catch {
+    error = new Error("تعذر الاتصال بقاعدة البيانات. تحقق من الإنترنت وحاول مرة أخرى.");
+  }
   if (error) {
     showGateMessage(error.message, true);
     return;
   }
   showGateMessage("");
-  const { data: { session } } = await supabase.auth.getSession();
+  const { data: { session } } = await supabaseClient.auth.getSession();
   if (session) refreshAccount(session);
 }
 
 async function signOut() {
-  await supabase.auth.signOut();
+  await supabaseClient.auth.signOut();
   authGate.hidden = true;
   authButton.textContent = "تسجيل الدخول";
   loginDialog?.close();
@@ -311,7 +314,13 @@ async function refreshAccount(session) {
   authButton.textContent = session.user.email || "حسابي";
   loginDialog?.close();
 
-  const { data, error } = await supabase.rpc("current_access_state");
+  let data, error;
+  try {
+    ({ data, error } = await supabaseClient.rpc("current_access_state"));
+  } catch {
+    data = null;
+    error = new Error("تعذر الاتصال بقاعدة البيانات. تحقق من الإنترنت وحاول مرة أخرى.");
+  }
   if (error) {
     authGate.hidden = false;
     showGateMessage(error.message, true);
@@ -370,7 +379,12 @@ async function submitPayment(event) {
   const reference = document.querySelector("#payment-reference").value.trim();
   const submit = event.currentTarget.querySelector("button");
   submit.disabled = true;
-  const { error } = await supabase.rpc("submit_payment_request", { payment_reference: reference });
+  let error;
+  try {
+    ({ error } = await supabaseClient.rpc("submit_payment_request", { payment_reference: reference }));
+  } catch {
+    error = new Error("تعذر الاتصال بقاعدة البيانات. تحقق من الإنترنت وحاول مرة أخرى.");
+  }
   submit.disabled = false;
   if (error) {
     showGateMessage(error.message, true);
@@ -378,7 +392,7 @@ async function submitPayment(event) {
   }
   showGateMessage("تم إرسال طلب الاشتراك للمراجعة.");
   document.querySelector("#payment-details").hidden = true;
-  const { data: { session } } = await supabase.auth.getSession();
+  const { data: { session } } = await supabaseClient.auth.getSession();
   if (session) refreshAccount(session);
 }
 
