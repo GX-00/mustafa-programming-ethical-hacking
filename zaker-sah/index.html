@@ -228,11 +228,7 @@
       <span class="dialog-mark" aria-hidden="true">ذ</span>
       <p class="eyebrow">حسابك في ذاكر صح</p>
       <h2 id="login-title">سجّل الدخول</h2>
-      <p class="dialog-description">اختر طريقة تسجيل آمنة لإكمال الوصول لحسابك.</p>
-      <div class="login-options">
-        <button class="login-option" id="google-login" type="button"><span class="google-mark">G</span> المتابعة بحساب Google</button>
-        <button class="login-option" id="facebook-login" type="button"><span class="facebook-mark">f</span> المتابعة بحساب Facebook</button>
-      </div>
+      <p class="dialog-description">أدخل بريدك الإلكتروني، وسنرسل لك رابط دخول آمنًا.</p>
       <form class="gate-form" id="email-login-form">
         <label for="email-address">البريد الإلكتروني</label>
         <div class="gate-input-row">
@@ -240,7 +236,7 @@
           <button class="button button-primary" type="submit">إرسال رابط الدخول</button>
         </div>
       </form>
-      <p class="dialog-footnote">نسخة المعاينة تحفظ إعداد حسابك محليًا على هذا الجهاز فقط، ولا ترسل كلمة أو بيانات إلى طرف خارجي.</p>
+      <p class="dialog-footnote">سنرسل رابط الدخول إلى بريدك فقط، ولا نطلب منك كلمة مرور داخل الموقع.</p>
     </dialog>
 
     <div class="auth-gate" id="auth-gate" hidden>
@@ -289,6 +285,7 @@
     </div>
 
     <script src="supabase-config.js"></script>
+    <script src="supabase-js.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
