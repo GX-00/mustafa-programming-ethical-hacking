@@ -82,6 +82,19 @@ a { color: inherit; }
 .hero { display: grid; grid-template-columns: 1fr .87fr; align-items: center; gap: clamp(50px, 8vw, 104px); padding-block: clamp(76px, 10vw, 124px); }
 .eyebrow { margin: 0 0 16px; color: var(--gold); font-size: 13px; font-weight: 800; }
 .hero-copy > .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px; border: 1px solid rgba(242,184,75,.22); border-radius: 999px; background: rgba(242,184,75,.06); }
+.welcome-banner {
+  display: grid;
+  gap: 4px;
+  max-width: 520px;
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border: 1px solid rgba(242,184,75,.28);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(242,184,75,.11), rgba(120,214,189,.07));
+  line-height: 1.7;
+}
+.welcome-banner span { color: var(--gold); font-size: 12px; font-weight: 900; letter-spacing: .08em; }
+.welcome-banner strong { font-size: 14px; }
 .status-dot, .live-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px rgba(120,214,189,.6); }
 h1, h2, h3, p { margin-top: 0; }
 h1 { margin-bottom: 20px; font-size: clamp(44px, 6vw, 72px); line-height: 1.22; letter-spacing: -.045em; }
@@ -315,6 +328,7 @@ h1 span { color: var(--gold); }
   .gate-input-row .button { width: 100%; }
   .hero { grid-template-columns: 1fr; gap: 34px; padding-block: 58px 66px; }
   .hero-copy { text-align: center; }
+  .welcome-banner { margin-inline: auto; }
   .hero-copy > .eyebrow { margin-inline: auto; }
   h1 { font-size: clamp(44px, 12vw, 64px); }
   .hero-lead { max-width: 520px; margin-inline: auto; font-size: 15px; }
